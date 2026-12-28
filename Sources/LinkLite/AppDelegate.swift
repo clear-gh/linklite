@@ -2,6 +2,7 @@
 
 import AppKit
 import CDLLite
+import LinkLiteCore
 import LinkLiteRotation
 import os
 import ServiceManagement
@@ -17,6 +18,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private let model = PanelModel()
     private lazy var panel = StatusPanelController(model: model)
     private var workspaceObservers: [NSObjectProtocol] = []
+    /// An `ElgatoStudioSupport`; nil on macOS 12, which has no SMAppService to run the helper.
+    private var elgatoStudio: AnyObject?
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         let item = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
@@ -33,6 +36,14 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
         if #available(macOS 13.0, *) {
             model.toggleOpenAtLogin = { [weak self] in self?.toggleOpenAtLogin() }
+            let elgatoStudio = ElgatoStudioSupport()
+            elgatoStudio.refresh()
+            self.elgatoStudio = elgatoStudio
+            model.toggleElgatoStudio = { [weak self] in self?.toggleElgatoStudio() }
+            Task { [weak self] in
+                await elgatoStudio.registerAgainAfterUpdate()
+                self?.refreshPanel()
+            }
         }
         model.toggleG5 = { [weak self] in self?.g5.toggle() }
         model.swapG5 = { [weak self] in self?.g5.swap() }
@@ -45,6 +56,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         panel.onShow = { [weak self] in
             self?.host.refreshScreenRecordingAccess()
             self?.g5.refresh()
+            if #available(macOS 13.0, *) { (self?.elgatoStudio as? ElgatoStudioSupport)?.refresh() }
             self?.refreshPanel()
         }
 
@@ -190,6 +202,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             let login = SMAppService.mainApp.status
             model.openAtLogin = login == .enabled
             model.loginNeedsApproval = login == .requiresApproval
+            model.elgatoStudio = (elgatoStudio as? ElgatoStudioSupport)?.state(hasPrompter: hasPrompter)
         }
         model.updatesAvailable = updates.isAvailable
         model.automaticUpdates = updates.automaticallyDownloadsUpdates
@@ -219,6 +232,25 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             log.error("Open at Login: \(error.localizedDescription, privacy: .public)")
             let alert = NSAlert(error: error)
             alert.messageText = "Could not change Open at Login"
+            alert.runModal()
+        }
+        refreshPanel()
+    }
+
+    private var hasPrompter: Bool {
+        host.heads.values.contains {
+            ElgatoPrompter.isPrompter(vendorID: UInt32($0.monitor.vendorID), name: $0.monitor.name)
+        }
+    }
+
+    @available(macOS 13.0, *)
+    private func toggleElgatoStudio() {
+        do {
+            try (elgatoStudio as? ElgatoStudioSupport)?.toggle(hasPrompter: hasPrompter)
+        } catch {
+            log.error("Elgato Studio integration: \(error.localizedDescription, privacy: .public)")
+            let alert = NSAlert(error: error)
+            alert.messageText = "Could not change Elgato Studio integration"
             alert.runModal()
         }
         refreshPanel()

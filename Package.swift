@@ -15,7 +15,8 @@ let package = Package(
     platforms: [.macOS("12.3")],
     products: [
         .executable(name: "dlprobe", targets: ["dlprobe"]),
-        .executable(name: "LinkLite", targets: ["LinkLite"])
+        .executable(name: "LinkLite", targets: ["LinkLite"]),
+        .executable(name: "ElgatoBridge", targets: ["ElgatoBridge"])
     ],
     dependencies: [
         .package(url: "https://github.com/sparkle-project/Sparkle", exact: "2.10.1")
@@ -63,6 +64,15 @@ let package = Package(
                 // build-app.sh copies Sparkle.framework into LinkLite.app/Contents/Frameworks.
                 .unsafeFlags(["-Xlinker", "-rpath", "-Xlinker", "@executable_path/../Frameworks"])
             ]
+        ),
+        // The helper behind "Elgato Studio integration". build-app.sh puts it in LinkLite.app/Contents/Helpers.
+        .executableTarget(
+            name: "ElgatoBridge",
+            dependencies: ["LinkLiteCore"]
+        ),
+        .testTarget(
+            name: "ElgatoBridgeTests",
+            dependencies: ["ElgatoBridge"]
         ),
         .testTarget(
             name: "DLProbeCoreTests",

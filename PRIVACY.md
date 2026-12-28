@@ -35,6 +35,7 @@ LinkLite stores its settings in its preferences (`UserDefaults`, domain `com.bal
 - `ExtendSpan` and `SwapSpan`, keyed by the macOS display UUID: your opt-in and left/right choice for each other wide display.
 - `ConfiguredMonitors`: a list of monitor identities, each made of the monitor's vendor ID, product code, and serial number as reported in its EDID (or a hash of the serial text, for monitors that report their serial only as text). LinkLite applies its default "looks like" resolution to a monitor the first time it sees it and records the monitor here, so a resolution you choose later in System Settings is not overwritten.
 - `DisplayIdentityRecords`: for monitors whose EDIDs report the same identity, which dock socket owns that identity, which identities were seen twice, and the serial number derived for each socket. It holds only identity values and dock socket numbers: no monitor names, EDID contents or settings.
+- `ElgatoBridgeVersion`: the LinkLite version that last started the Elgato Studio helper, so it is restarted after an update. Written only if you turn on Elgato Studio integration.
 - Sparkle's update state, under keys starting with `SU`: when it last checked, whether updates download automatically, and a random number Sparkle uses locally to stagger phased rollouts. None of it is sent anywhere.
 
 Downloaded updates are kept in `~/Library/Caches/com.ball.linklite` until they are installed.
@@ -42,6 +43,8 @@ Downloaded updates are kept in `~/Library/Caches/com.ball.linklite` until they a
 Like any connected monitor, the virtual displays carry their monitor's name, vendor, product, and serial number, so macOS can remember their arrangement and resolution in its own display preferences.
 
 If you turn on **Open at Login**, macOS records LinkLite as a login item. You can review it in System Settings › General › Login Items.
+
+If you turn on **Elgato Studio integration**, macOS also runs a LinkLite helper in the background, listed in the same place. It tells apps on your Mac that ask for it, such as Elgato Studio, the Prompter's display and USB serial number. It does not use the network.
 
 ## Logs
 

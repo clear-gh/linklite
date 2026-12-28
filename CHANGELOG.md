@@ -7,6 +7,7 @@ All notable changes to LinkLite are documented here. The format follows [Keep a 
 ### Added (experimental)
 
 - Elgato Prompter support (the 1024 × 600 model, alongside the Prompter XL). It mirrors the picture for its glass by itself, so LinkLite sends it unmirrored. Tested on one Prompter.
+- "Elgato Studio integration" setting, off by default: lets Elgato Studio show scripts and chat on a Prompter that LinkLite drives, without DisplayLink Manager. A helper answers Elgato Studio under DisplayLink Manager's identifier. Brightness, contrast, flip and on/off do not work from Elgato Studio yet. Needs macOS 13 and LinkLite in Applications. Tested on one Prompter; not yet tried with a Prompter XL.
 
 ### Changed
 

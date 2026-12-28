@@ -103,7 +103,7 @@ Requires macOS 12.3 Monterey or later on Apple silicon. DisplayLink docks need a
 - **Light on your Mac.** A native Swift app and Rust display engine, without a bundled browser runtime. The [real-dock benchmark](docs/BENCHMARK.md) records the memory, GPU, and CPU tradeoffs.
 - **A clean picture.** Native 4K60 on the tested dock, sharp HiDPI "looks like" resolutions, and changed areas re-sent to every dock frame buffer once the screen settles.
 - **The dock draws the pointer.** Moving the mouse sends a few bytes of position data instead of re-encoding the screen around it.
-- **Nothing extra running.** No kernel extension, no login-window agent, no always-running driver helper.
+- **Nothing extra running.** No kernel extension, no login-window agent, no always-running driver helper. (Only the optional Elgato Studio integration runs a small one.)
 - **Recovers on its own.** Monitors switched on after LinkLite starts are picked up, and displays recover after a dock reset or cable reconnection.
 - **Stays up to date.** New releases download in the background; LinkLite asks before restarting to install them.
 - **Private by construction.** No analytics or account. Network traffic is limited to update checks and downloads from GitHub. See [PRIVACY.md](PRIVACY.md).
@@ -145,7 +145,7 @@ The tradeoff: DisplayLink Manager compresses video on the GPU; LinkLite compress
 | [Dell WD19 and Lenovo ThinkPad 40AN](#dell-wd19-and-lenovo-thinkpad-40an-on-mac) | Experimental: specific firmware and port pairs only, not hardware-tested |
 | [Other DisplayPort MST docks](#other-mst-docks-and-monitors-on-mac) | Experimental, opt-in: requires an existing 3840 × 1080 hardware split across two monitors |
 | Dell D6000 and other DL-6xxx docks | Same protocol family; not individually certified |
-| Elgato Prompter and Prompter XL (DisplayLink "Firefly") | Experimental: tested on one of each |
+| Elgato Prompter and Prompter XL (DisplayLink "Firefly") | Experimental: tested on one of each. On macOS 13 or later, turn on **Elgato Studio integration** in LinkLite's settings to use it in Elgato Studio (not yet tried with the XL) |
 | DL-3xxx ("Ella") and DL-7400 ("Navarro") docks | Recognised by the protocol core; untested on macOS |
 | Macs | Apple silicon, macOS 12.3 or later; Intel not supported |
 | Protected (HDCP) video playback | Not supported |

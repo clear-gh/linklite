@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleExecutable</key>
+	<string>ElgatoBridge</string>
+	<!-- Elgato Studio looks for DisplayLink Manager by this identifier, and refuses versions before 16.0.8. -->
+	<key>CFBundleIdentifier</key>
+	<string>com.displaylink.DisplayLinkUserAgent</string>
+	<key>CFBundleShortVersionString</key>
+	<string>18.0.13</string>
+	<key>CFBundleVersion</key>
+	<string>18.0.13</string>
+	<!-- Tells this helper apart from the real DisplayLink Manager. -->
+	<key>LinkLiteElgatoBridge</key>
+	<true/>
+	<key>CFBundleInfoDictionaryVersion</key>
+	<string>6.0</string>
+	<key>CFBundleName</key>
+	<string>LinkLite Elgato Bridge</string>
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
+	<key>LSMinimumSystemVersion</key>
+	<string>13.0</string>
+	<key>LSUIElement</key>
+	<true/>
+</dict>
+</plist>

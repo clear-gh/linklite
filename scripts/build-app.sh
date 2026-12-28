@@ -22,6 +22,7 @@ if command -v rustup >/dev/null && rustup run stable cargo --version >/dev/null 
 fi
 MACOSX_DEPLOYMENT_TARGET=12.3 "${cargo[@]}" build --locked --release --manifest-path engine/Cargo.toml
 swift build --force-resolved-versions -c release --product LinkLite
+swift build --force-resolved-versions -c release --product ElgatoBridge
 bin_dir="$(swift build --force-resolved-versions -c release --show-bin-path)"
 
 app="dist/LinkLite.app"
@@ -31,6 +32,13 @@ cp Resources/Info.plist "$app/Contents/Info.plist"
 cp Resources/AppIcon.icns "$app/Contents/Resources/AppIcon.icns"
 cp "$bin_dir/LinkLite" "$app/Contents/MacOS/LinkLite"
 printf 'APPL????' > "$app/Contents/PkgInfo"
+
+# The Elgato Studio helper, and the launch agent the setting registers for it.
+bridge="$app/Contents/Helpers/ElgatoBridge.app"
+mkdir -p "$bridge/Contents/MacOS" "$app/Contents/Library/LaunchAgents"
+cp Resources/ElgatoBridge-Info.plist "$bridge/Contents/Info.plist"
+cp "$bin_dir/ElgatoBridge" "$bridge/Contents/MacOS/ElgatoBridge"
+cp Resources/com.ball.linklite.ElgatoBridge.plist "$app/Contents/Library/LaunchAgents/"
 
 # Sparkle, the updater. LinkLite is not sandboxed, so Sparkle's XPC services are not needed
 # (https://sparkle-project.org/documentation/sandboxing/).
@@ -55,7 +63,7 @@ if [[ -z "$identity" ]]; then
     done
 fi
 
-# Sign inside out: Sparkle's helpers, the framework, then the app.
+# Sign inside out: Sparkle's helpers, the framework, the Elgato Studio helper, then the app.
 sign() {
     if [[ -n "$identity" ]]; then
         # Hardened runtime is fine here: the private CGVirtualDisplay classes are ordinary
@@ -76,6 +84,7 @@ fi
 sign "$sparkle/Versions/B/Autoupdate"
 sign "$sparkle/Versions/B/Updater.app"
 sign "$sparkle"
+sign "$bridge"
 # Entitlements apply to the app executable only. Sparkle keeps the signature from the lines above.
 sign --entitlements "Resources/LinkLite.entitlements" "$app"
 

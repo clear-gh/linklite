@@ -46,11 +46,14 @@ final class PanelModel: ObservableObject {
     @Published var automaticUpdates = false
     @Published var canCheckForUpdates = false
     @Published var isSettingsExpanded = false
+    /// Nil on macOS 12, where the setting is not shown.
+    @Published var elgatoStudio: ElgatoStudioState?
 
     /// Nil on macOS 12, where SMAppService does not exist; the setting is then not shown.
     var toggleOpenAtLogin: (() -> Void)?
     /// Head number and the rotation chosen for it.
     var setOrientation: (UInt8, DisplayOrientation) -> Void = { _, _ in }
+    var toggleElgatoStudio: () -> Void = {}
     var toggleAutomaticUpdates: () -> Void = {}
     var checkForUpdates: () -> Void = {}
     var openScreenRecordingSettings: () -> Void = {}
@@ -145,6 +148,7 @@ struct PanelView: View {
         .animation(disclosureAnimation, value: model.monitors)
         .animation(disclosureAnimation, value: model.g5)
         .animation(disclosureAnimation, value: model.loginNeedsApproval)
+        .animation(disclosureAnimation, value: model.elgatoStudio)
         .animation(disclosureAnimation, value: model.updatesAvailable)
         .padding(Self.shadowMargin)
         .fixedSize()
@@ -206,6 +210,18 @@ struct PanelView: View {
                         .padding(.bottom, 10)
                 }
                 .transition(DisclosureMotion.reveal)
+            }
+            if let elgatoStudio = model.elgatoStudio {
+                Divider().padding(.leading, 40).opacity(0.5)
+                SettingRow(
+                    symbol: "text.viewfinder",
+                    title: "Elgato Studio integration",
+                    subtitle: elgatoStudio.subtitle,
+                    isOn: elgatoStudio == .on,
+                    action: model.toggleElgatoStudio
+                )
+                .disabled(!elgatoStudio.canChange)
+                .opacity(elgatoStudio.canChange ? 1 : 0.5)
             }
         }
         .padding(.vertical, 4)

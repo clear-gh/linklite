@@ -21,6 +21,7 @@ The project is split into:
 - **`vendor/vino/`**: the vendored Vino/chimera userspace DL3 protocol core (GPL-2.0-or-later). See [Changing `vendor/vino/`](#changing-vendorvino).
 - **`vendor/libusb1-sys/`**: the pinned libusb bindings and statically linked native library, with descriptor-parser safety backports. Provenance and refresh requirements are in its [README](vendor/libusb1-sys/README.md).
 - **`Sources/LinkLite/`**: the Swift menu-bar app. Virtual displays, screen capture, pointer tracking, display sleep/wake.
+- **`Sources/ElgatoBridge/`**: the helper behind "Elgato Studio integration". It answers Elgato Studio in place of DisplayLink Manager. To try it, run LinkLite from `/Applications`.
 - **`Sources/CDLLite/`**: the C module that exposes the engine's C ABI and the private CoreGraphics virtual-display classes to Swift.
 - **`Sources/dlprobe/`**, **`Sources/DLProbeCore/`**: a read-only USB preflight tool for checking a dock's link speed and descriptors.
 - **`docs/`**: [development notes](docs/DEVELOPMENT.md) (the hardware gates and their status) and the [benchmark method](docs/BENCHMARK.md).
